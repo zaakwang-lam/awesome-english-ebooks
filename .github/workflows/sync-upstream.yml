@@ -6,9 +6,15 @@ on:
     - cron: '0 2 * * *'
   workflow_dispatch:
 
+# Required: the default GITHUB_TOKEN is read-only, which caused 403 on push.
+permissions:
+  contents: write
+
 jobs:
   sync-economist:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout this repo
         uses: actions/checkout@v4
